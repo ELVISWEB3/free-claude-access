@@ -48,6 +48,7 @@
   .status{font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
   .status.open{background:var(--okbg);color:var(--ok)}
   .status.closed{background:var(--warnbg);color:var(--warn)}
+  .status.paid{background:#e8eefb;color:#1f4f9a}
   .offer p{margin:10px 0 0;color:var(--muted)}
   .offer .who{color:var(--ink)}
   .offer a.link{display:inline-block;margin-top:12px;font-weight:700;color:var(--ink);word-break:break-all}
@@ -112,13 +113,21 @@
 /* ===================== EDIT HERE ===================== */
 const CONFIG = {
   handle: "onchainelvis",
-  updated: "21 Dec 2026",
+  updated: "23 Dec 2026",
   offers: [
     {
+      name: "Holiday 2026 usage boost",
+      status: "paid",            // "open", "paid" (paid plans only) or "closed"
+      what: "2x usage on Claude from 21 Dec 2026 to 3 Jan 2027, plus a one-time usage limit reset you can use until 24 Dec. Applies automatically, nothing to apply for.",
+      who: "Paid plans only: Pro, Max, Ultra, Team and seat-based Enterprise accounts that existed before 21 Dec at 10:00 AM PT. Not for the free plan, the API or usage credits.",
+      after: "Ends 3 Jan 2027. Usage goes back to normal after that.",
+      url: "https://support.claude.com/en/articles/19096155-holiday-2026-usage-promotion"
+    },
+    {
       name: "Claude for Open Source",
-      status: "open",            // "open" or "closed"
-      what: "6 months of free Claude Max 20x (the top individual plan). Capped at 10,000 approved people.",
-      who: "Open source maintainers and contributors. Main route: packages with 500+ dependent repos, 100+ dependent packages, or 200k+ monthly downloads, plus recent public OSS activity.",
+      status: "open",
+      what: "6 months of free Claude Ultra. Capped at 10,000 approved people.",
+      who: "Open source maintainers and contributors. Routes: packages with 500+ dependent repos, 100+ dependent packages or 200k+ monthly downloads; 100+ merged PRs to repos you don't own in the last 12 months; or a repo with 20+ outside contributors. If you maintain something people quietly depend on, you can still apply.",
       after: "After 6 months it goes back to your old plan or the free plan.",
       url: "https://claude.com/contact-sales/claude-for-oss"
     },
@@ -178,6 +187,8 @@ const CONFIG = {
   });
   $("unlockBtn").addEventListener("click", () => show(3));
 
+  const STATUS = { open: "OPEN", paid: "PAID PLANS ONLY", closed: "CLOSED FOR NOW" };
+
   function esc(s){ const d = document.createElement("div"); d.textContent = s; return d.innerHTML; }
 
   function renderOffers(){
@@ -185,7 +196,7 @@ const CONFIG = {
       <div class="offer">
         <div class="offer-top">
           <h3>${esc(o.name)}</h3>
-          <span class="status ${o.status === "open" ? "open" : "closed"}">${o.status === "open" ? "OPEN" : "CLOSED FOR NOW"}</span>
+          <span class="status ${STATUS[o.status] ? o.status : "closed"}">${(STATUS[o.status] || STATUS.closed)}</span>
         </div>
         <p>${esc(o.what)}</p>
         <p class="who"><strong>Who qualifies:</strong> ${esc(o.who)}</p>

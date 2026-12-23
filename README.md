@@ -3,7 +3,7 @@
 Follow-gated page listing the official free Claude programs, by @onchainelvis.
 
 ## Edit offers
-Open `index.html` and change the `CONFIG` block near the bottom (handle, "last checked" date, and the `offers` list). Each offer has `name`, `status` ("open" or "closed"), `what`, `who`, `after`, `url`. Only use official claude.com / anthropic.com links.
+Open `index.html` and change the `CONFIG` block near the bottom (handle, "last checked" date, and the `offers` list). Each offer has `name`, `status` ("open", "paid" for paid-plan-only offers, or "closed"), `what`, `who`, `after`, `url`. Only use official claude.com / anthropic.com links.
 
 ## Deploy
 1. Create a GitHub repo and push this folder:
